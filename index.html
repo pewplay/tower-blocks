@@ -1,50 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10142e">
   <title>Tower Blocks</title>
-  <meta name="theme-color" content="#d0cbc7">
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="container" class="loading">
-    <canvas id="canvas" aria-label="Tower Blocks game area"></canvas>
-    <div id="score">0</div>
-    <div id="perfect" aria-live="polite"></div>
-    <div id="instructions">
-      <span class="kb">Click or press <kbd>Space</kbd> to drop the block</span>
-      <span class="tp">Tap anywhere to drop the block</span>
-    </div>
-    <div class="game-over">
-      <h2>Game Over</h2>
-      <p id="over-best"></p>
-      <p class="again"><span class="kb">Click or press <kbd>Space</kbd> to play again</span><span class="tp">Tap to play again</span></p>
-    </div>
-    <div class="game-ready">
-      <h1>Tower Blocks</h1>
-      <div id="start-button" role="button" aria-label="Start">Start</div>
-      <p class="hint"><span class="kb">Click or press <kbd>Space</kbd> to drop each block</span><span class="tp">Tap to drop each block</span></p>
-      <p id="best"></p>
-    </div>
-    <div id="pause-screen">
-      <div class="panel">
-        <strong>Paused</strong>
-        <span class="kb">Click or press <kbd>Space</kbd> to continue</span>
-        <span class="tp">Tap to continue</span>
+  <main id="app">
+    <section id="play" class="hidden" aria-label="Tower Blocks game">
+      <header id="head">
+        <div class="stat"><span class="stat-label">Height</span><span id="stat-height" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Score</span><span id="stat-score" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Perfect</span><span id="stat-perfect" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Best</span><span id="stat-best" class="stat-value">0</span></div>
+        <div class="topbar">
+          <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+          </button>
+          <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="stage">
+        <canvas id="game" width="640" height="800" role="img" aria-label="An isometric tower of colorful blocks. A new block slides back and forth above the tower, alternating direction each time; drop it so it lands on the block below. Whatever hangs over the edge is cut off and falls away. Land it almost exactly aligned for a Perfect, which makes the block grow back a little."></canvas>
+        <div id="banner" class="hidden" aria-hidden="true"></div>
+      </div>
+      <button id="btn-drop" class="pp-btn primary" type="button">Drop! (Space)</button>
+      <p id="log" aria-live="polite">Drop the sliding block right on top of the tower.</p>
+      <p id="hint">Tap, click or press <strong>Space</strong> to drop. Blocks alternate sliding <strong>left–right</strong> and <strong>front–back</strong> (watch the arrow), and whatever hangs over the edge is <strong>cut off</strong> — the dashed outline shows the top of the tower. Land almost exactly aligned for a <strong>Perfect ★</strong>: the block keeps its size, grows back a little, and streaks pay bonus points. Every 10 floors is a golden milestone. <strong>Esc</strong> pauses, <strong>M</strong> sound.</p>
+    </section>
+
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#10142e"/><path d="M26 34l14 7-14 7-14-7z" fill="#2ee6c8"/><path d="M12 41l14 7v-6l-14-7z" fill="#1b9e87"/><path d="M40 41L26 48v-6l14-7z" fill="#25c4a6"/><path d="M26 25l12 6-12 6-12-6z" fill="#9b6bff"/><path d="M14 31l12 6v-6l-12-6z" fill="#6f45c9"/><path d="M38 31l-12 6v-6l12-6z" fill="#8455e8"/><path d="M26 15l10 5-10 5-10-5z" fill="#ff6b5e"/><path d="M16 20l10 5v-6l-10-5z" fill="#c94a3e"/><path d="M36 20l-10 5v-6l10-5z" fill="#e8584a"/><path d="M26 2l1.4 3 3.3.4-2.4 2.2.6 3.2L26 9.2l-2.9 1.6.6-3.2-2.4-2.2 3.3-.4z" fill="#ffe45e"/></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Tower Blocks</h1>
+            <p class="pp-start-lead">One tap, one block. It slides back and forth above your tower — drop it dead on top, or watch the overhang get sliced off and tumble away.</p>
+          </div>
+        </header>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 480 150" aria-hidden="true"><rect width="480" height="150" fill="#10142e"/><path d="M154 96l86 34v18l-86-34z" fill="#1b9e87"/><path d="M326 96l-86 34v18l86-34z" fill="#25c4a6"/><path d="M240 62l86 34-86 34-86-34z" fill="#2ee6c8"/><path d="M166 58l74 29v18l-74-29z" fill="#6f45c9"/><path d="M314 58l-74 29v18l74-29z" fill="#8455e8"/><path d="M240 29l74 29-74 29-74-29z" fill="#9b6bff"/><path d="M228 26l62 24v16l-62-24z" fill="#d9b93a"/><path d="M352 26l-62 24v16l62-24z" fill="#eed04e"/><path d="M290 2l62 24-62 24-62-24z" fill="#ffe45e"/><path d="M150 20h52M190 13l10 7-10 7" stroke="#f4f7ff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 104l30 12v12l-30-12z" fill="#c94a3e" opacity=".7"/><path d="M126 104l-30 12v12l30-12z" fill="#e8584a" opacity=".7"/><path d="M96 92l30 12-30 12-30-12z" fill="#ff6b5e" opacity=".85"/></svg>
+            <h2 class="pp-mode-title">How high can you stack?</h2>
+            <p class="pp-mode-text"><strong>Gentle</strong>: slower blocks, a wider Perfect window and one safety net. <strong>Classic</strong>: the pure tower. <strong>Turbo ×1.5</strong>: fast blocks, score and a half.</p>
+            <div class="pp-seg" role="group" aria-label="Mode">
+              <button type="button" data-mode="gentle">Gentle</button>
+              <button type="button" data-mode="classic">Classic</button>
+              <button type="button" data-mode="turbo">Turbo ×1.5</button>
+            </div>
+            <button id="btn-play" class="pp-btn primary" type="button">Start stacking!</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
+      </div>
+    </section>
+
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#10142e"/><path d="M26 32l14 7-14 7-14-7z" fill="#2ee6c8"/><path d="M12 39l14 7v-6l-14-7z" fill="#1b9e87"/><path d="M40 39L26 46v-6l14-7z" fill="#25c4a6"/><path d="M26 21l11 5.5L26 32l-11-5.5z" fill="#9b6bff"/><path d="M15 26.5L26 32v-6l-11-5.5z" fill="#6f45c9"/><path d="M37 26.5L26 32v-6l11-5.5z" fill="#8455e8"/><path d="M26 10l8 4-8 4-8-4z" fill="#ff6b5e"/><path d="M18 14l8 4v-6l-8-4z" fill="#c94a3e"/><path d="M34 14l-8 4v-6l8-4z" fill="#e8584a"/></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h2 id="ov-name" class="pp-title"></h2>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <dl id="ov-stats"></dl>
+        <div class="pp-actions">
+          <button id="ov-main" class="pp-btn primary" type="button">Stack again</button>
+          <button id="ov-menu" class="pp-btn ghost" type="button">Back to start</button>
+        </div>
       </div>
     </div>
-    <button id="mute" type="button" aria-label="Mute sound">
-      <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
-      <svg class="no" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
-    </button>
-  </div>
-  <script>
-    if (window.matchMedia && matchMedia('(pointer: coarse)').matches) document.documentElement.className = 'touch';
-    document.addEventListener('pointerdown', function (e) {
-      if (e.pointerType === 'touch') document.documentElement.className = 'touch';
-    }, true);
-  </script>
-  <script src="script.js"></script>
+  </main>
+  <script src="game.js"></script>
 </body>
 </html>
