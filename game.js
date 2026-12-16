@@ -1,11 +1,25 @@
-/* Tower Blocks — PewPlay original game. Isometric one-button stacking:
-   a block slides above the tower alternating axes, tap to drop it, the
-   overhang is cut off and falls. Perfect drops grow the block back. */
+/* Tower Blocks — PewPlay original game. Isometric one-button stacking
+   at dawn: painted wooden blocks on a wooden table, a block slides
+   above the tower alternating axes, tap anywhere to drop it, the
+   overhang is cut off and falls. Perfect drops grow the block back.
+   Zero bars: mode top-left, big score top-centre, red fullscreen +
+   pause/sound top-right; ghost DROP only on touch screens. */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var canvas = $('game'), ctx = canvas.getContext('2d');
   var W = 640, H = 800, S = 62, IX = 0.866 * S, IY = 0.5 * S, BH = 42;
+  function resize() {
+    W = window.innerWidth; H = window.innerHeight;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    S = Math.max(30, Math.min(78, Math.min(W / 9.2, H / (W > H ? 10.5 : 12.5))));
+    IX = 0.866 * S; IY = 0.5 * S; BH = S * 0.68;
+    camTarget = Math.max(0, (tower.length - 8)) * BH;
+    if (state !== 'start') draw();
+  }
   var RANGE = 3.6, BASE = 3;
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -64,14 +78,22 @@
 
   /* ---------- geometry ---------- */
   function proj(x, z, level) {
-    return [W / 2 + (x - z) * IX, 520 - level * BH + (x + z) * IY + cam];
+    return [W / 2 + (x - z) * IX, H * 0.8 - level * BH + (x + z) * IY + cam];
   }
-  function hueOf(level) { return (186 + level * 9) % 360; }
   function isGold(level) { return level > 0 && level % 10 === 0; }
+  /* painted wooden toy blocks: coral, teal, mustard, sage, sky, rose */
+  var PALETTE = [
+    ['#45c4b8', '#1f7a73', '#2ea8a0'],
+    ['#ff8a66', '#c7431f', '#ef6a4a'],
+    ['#ffd166', '#d99a1f', '#f2b632'],
+    ['#9cc184', '#5d8a4a', '#7fb069'],
+    ['#7db8dd', '#35709e', '#4a90c2'],
+    ['#f2a7bb', '#c25e7c', '#e88ca0']
+  ];
   function colors(level) {
     if (isGold(level)) return ['#ffe45e', '#d9a92e', '#f2c94c'];
-    var h = hueOf(level);
-    return ['hsl(' + h + ',72%,64%)', 'hsl(' + h + ',62%,42%)', 'hsl(' + h + ',66%,52%)'];
+    var i = Math.floor(level) % PALETTE.length;
+    return PALETTE[(i + PALETTE.length) % PALETTE.length];
   }
   function poly(pts, fill) {
     ctx.beginPath();
@@ -82,8 +104,8 @@
   }
   function glyph(cx, cy, kind, r) {
     ctx.save();
-    ctx.fillStyle = 'rgba(16,20,46,.55)';
-    ctx.strokeStyle = 'rgba(16,20,46,.55)';
+    ctx.fillStyle = 'rgba(74,44,20,.5)';
+    ctx.strokeStyle = 'rgba(74,44,20,.5)';
     ctx.lineWidth = r * 0.42; ctx.lineCap = 'round';
     ctx.beginPath();
     if (kind === 'circle') { ctx.arc(cx, cy, r * 0.72, 0, 6.284); ctx.fill(); }
@@ -116,7 +138,17 @@
     poly([D, C, Cd, Dd], c[1]);       /* front-left face */
     poly([B, C, Cd, Bd], c[2]);       /* front-right face */
     poly([A, B, C, D], c[0]);         /* top */
-    ctx.strokeStyle = 'rgba(16,20,46,.28)'; ctx.lineWidth = 1.5;
+    /* faint wood grain along the two side faces */
+    ctx.save();
+    ctx.strokeStyle = 'rgba(74,44,20,.16)'; ctx.lineWidth = 1.4;
+    [0.38, 0.68].forEach(function (f) {
+      ctx.beginPath();
+      ctx.moveTo(D[0], D[1] + BH * f); ctx.lineTo(C[0], C[1] + BH * f);
+      ctx.moveTo(B[0], B[1] + BH * f); ctx.lineTo(C[0], C[1] + BH * f);
+      ctx.stroke();
+    });
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(74,44,20,.3)'; ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.lineTo(C[0], C[1]); ctx.lineTo(D[0], D[1]); ctx.closePath(); ctx.stroke();
     if (b.w > 0.55 && b.d > 0.55) {
@@ -129,23 +161,67 @@
 
   function draw() {
     var grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, '#171d4d'); grad.addColorStop(0.62, '#10142e'); grad.addColorStop(1, '#0a0d24');
+    grad.addColorStop(0, '#fdeeda'); grad.addColorStop(0.45, '#fbe3c2');
+    grad.addColorStop(0.78, '#f7cf9e'); grad.addColorStop(1, '#f2bd84');
     ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-    /* stars */
-    ctx.fillStyle = 'rgba(244,247,255,.5)';
-    for (var i = 0; i < 46; i++) {
-      var sx = (i * 137.5) % W, sy = ((i * 89.3) % 430 + cam * 0.12) % 470;
-      ctx.globalAlpha = 0.25 + (i % 5) * 0.13;
-      ctx.fillRect(sx, sy, 2, 2);
+    /* rising sun, low on the left */
+    var sunX = W * 0.14, sunY = H * 0.34 - cam * 0.05, sunR = Math.min(W, H) * 0.085;
+    var glow = ctx.createRadialGradient(sunX, sunY, sunR * 0.4, sunX, sunY, sunR * 3.2);
+    glow.addColorStop(0, 'rgba(242,182,50,.5)'); glow.addColorStop(1, 'rgba(242,182,50,0)');
+    ctx.fillStyle = glow; ctx.fillRect(sunX - sunR * 3.2, sunY - sunR * 3.2, sunR * 6.4, sunR * 6.4);
+    ctx.fillStyle = '#f2b632';
+    ctx.beginPath(); ctx.arc(sunX, sunY, sunR, 0, 6.284); ctx.fill();
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath(); ctx.arc(sunX, sunY, sunR * 0.78, 0, 6.284); ctx.fill();
+    /* soft clouds drifting slowly down as the tower climbs */
+    ctx.fillStyle = 'rgba(255,247,234,.92)';
+    for (var i = 0; i < 7; i++) {
+      var cx = ((i * 271.3) % (W + 260)) - 130;
+      var cy = ((i * 131.7 + cam * 0.22) % (H * 0.72)) + 30;
+      var cw = 46 + (i % 3) * 22;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, cw, cw * 0.3, 0, 0, 6.284);
+      ctx.ellipse(cx + cw * 0.45, cy - cw * 0.16, cw * 0.62, cw * 0.26, 0, 0, 6.284);
+      ctx.ellipse(cx - cw * 0.5, cy - cw * 0.1, cw * 0.55, cw * 0.22, 0, 0, 6.284);
+      ctx.fill();
     }
-    ctx.globalAlpha = 1;
-    /* ground platform */
+    /* distant sage hills */
+    ctx.fillStyle = 'rgba(127,176,105,.4)';
+    ctx.beginPath(); ctx.moveTo(0, H * 0.86);
+    for (var hx = 0; hx <= W; hx += 40) ctx.lineTo(hx, H * 0.86 - Math.sin(hx / 190 + 1.2) * H * 0.035);
+    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+    /* wooden table the tower stands on */
+    var tableY = H * 0.8 + 3.1 * IY + BH + 14 + cam;
+    if (tableY < H) {
+      var tg = ctx.createLinearGradient(0, tableY, 0, H);
+      tg.addColorStop(0, '#b9834c'); tg.addColorStop(1, '#8a5a33');
+      ctx.fillStyle = tg; ctx.fillRect(0, tableY, W, H - tableY);
+      ctx.strokeStyle = 'rgba(90,55,25,.45)'; ctx.lineWidth = 2;
+      for (var py = tableY + 26; py < H; py += 30) {
+        ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(W, py); ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(90,55,25,.22)'; ctx.lineWidth = 1.4;
+      for (var gx = 30; gx < W; gx += 150) {
+        ctx.beginPath(); ctx.moveTo(gx, tableY + 4); ctx.quadraticCurveTo(gx + 40, tableY + 16, gx + 90, tableY + 8); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(255,240,214,.5)'; ctx.fillRect(0, tableY, W, 4);
+    }
+    /* round woven rug / tray under the tower */
     var g = { cx: 0, cz: 0, w: 4.6, d: 4.6, level: -0.42 };
     var gx0 = -2.3, gx1 = 2.3;
     var GA = proj(gx0, gx0, -0.42), GB = proj(gx1, gx0, -0.42), GC = proj(gx1, gx1, -0.42), GD = proj(gx0, gx1, -0.42);
-    poly([GD, GC, [GC[0], GC[1] + 16], [GD[0], GD[1] + 16]], '#232a5e');
-    poly([GB, GC, [GC[0], GC[1] + 16], [GB[0], GB[1] + 16]], '#2c3572');
-    poly([GA, GB, GC, GD], '#39438c');
+    poly([GD, GC, [GC[0], GC[1] + 16], [GD[0], GD[1] + 16]], '#8a5a33');
+    poly([GB, GC, [GC[0], GC[1] + 16], [GB[0], GB[1] + 16]], '#a9743f');
+    poly([GA, GB, GC, GD], '#c08b52');
+    ctx.save();
+    ctx.strokeStyle = 'rgba(90,55,25,.35)'; ctx.lineWidth = 2;
+    [0.82, 0.6].forEach(function (f) {
+      var a = proj(gx0 * f, gx0 * f, -0.42), b = proj(gx1 * f, gx0 * f, -0.42),
+          c2 = proj(gx1 * f, gx1 * f, -0.42), d = proj(gx0 * f, gx1 * f, -0.42);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+      ctx.lineTo(c2[0], c2[1]); ctx.lineTo(d[0], d[1]); ctx.closePath(); ctx.stroke();
+    });
+    ctx.restore();
     /* tower (last blocks only) */
     var from = Math.max(0, tower.length - 16);
     for (var j = from; j < tower.length; j++) drawBlock(tower[j]);
@@ -155,7 +231,7 @@
       var pts = [proj(t.cx - t.w / 2, t.cz - t.d / 2, t.level + 1), proj(t.cx + t.w / 2, t.cz - t.d / 2, t.level + 1),
                  proj(t.cx + t.w / 2, t.cz + t.d / 2, t.level + 1), proj(t.cx - t.w / 2, t.cz + t.d / 2, t.level + 1)];
       ctx.save();
-      ctx.strokeStyle = flash > 0 ? '#ffe45e' : 'rgba(244,247,255,.75)';
+      ctx.strokeStyle = flash > 0 ? '#d99a1f' : 'rgba(91,58,30,.8)';
       ctx.lineWidth = flash > 0 ? 3.5 : 2;
       ctx.setLineDash([7, 6]);
       ctx.beginPath();
@@ -170,7 +246,7 @@
       var len = Math.hypot(vx, vy); vx = vx / len * dir; vy = vy / len * dir;
       var ax = ctr[0], ay = ctr[1] - 58;
       ctx.save();
-      ctx.strokeStyle = '#f4f7ff'; ctx.fillStyle = '#f4f7ff';
+      ctx.strokeStyle = '#5b3a1e'; ctx.fillStyle = '#5b3a1e';
       ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       ctx.beginPath();
       ctx.moveTo(ax - vx * 26, ay - vy * 26); ctx.lineTo(ax + vx * 26, ay + vy * 26);
@@ -200,6 +276,11 @@
     bannerTimer = 1.5;
   }
   function hud() {
+    $('hud-mode').textContent = MODES[mode].label + (mode === 'turbo' ? ' ×1.5' : '');
+    $('hud-sub').textContent = mode === 'gentle'
+      ? (netUsed ? 'Safety net used · tap anywhere to drop' : 'One safety net · tap anywhere to drop')
+      : mode === 'turbo' ? 'Fast blocks, score ×1.5 · tap anywhere to drop'
+      : 'Tap anywhere to drop · overhang is cut off';
     $('stat-height').textContent = Math.max(0, tower.length - 1);
     $('stat-score').textContent = score;
     $('stat-perfect').textContent = streak > 0 ? '★×' + streak : perfects;
@@ -232,6 +313,7 @@
     state = 'playing';
     $('start').classList.add('hidden');
     $('play').classList.remove('hidden');
+    $('btn-pause').classList.remove('hidden');
     $('overlay').classList.add('hidden');
     spawn(); hud();
     log(MODES[mode].label + ' mode. Drop the sliding block right on top of the tower.');
@@ -314,7 +396,7 @@
     for (var i = 0; i < 22; i++) {
       var a = Math.random() * 6.284, sp = 40 + Math.random() * 130;
       particles.push({ x: ctr[0], y: ctr[1], vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 70,
-        r: 2 + Math.random() * 3, life: 0.9, color: i % 3 ? '#ffe45e' : '#f4f7ff' });
+        r: 2 + Math.random() * 3, life: 0.9, color: i % 3 ? '#f2b632' : '#fff7ea' });
     }
   }
   function showOver() {
@@ -388,7 +470,10 @@
   }
 
   /* ---------- input ---------- */
-  canvas.addEventListener('pointerdown', function (e) { e.preventDefault(); drop(); });
+  $('play').addEventListener('pointerdown', function (e) {
+    if (e.target.closest('button')) return;
+    e.preventDefault(); drop();
+  });
   $('btn-drop').addEventListener('click', function () { drop(); this.blur(); });
   $('btn-pause').addEventListener('click', function () { pause(state === 'playing'); this.blur(); });
   function setSound() {
@@ -404,6 +489,8 @@
   document.addEventListener('keydown', function (e) {
     if (e.code === 'Space' || e.code === 'Enter') {
       if (state === 'playing') { e.preventDefault(); if (!e.repeat) drop(); }
+    } else if (e.code === 'Escape' && fsElement()) {
+      return; /* Esc leaves fullscreen, no pause */
     } else if (e.code === 'Escape' || e.code === 'KeyP') {
       if (state === 'playing') pause(true);
       else if (state === 'paused') pause(false);
@@ -446,6 +533,7 @@
     state = 'start';
     $('overlay').classList.add('hidden');
     $('play').classList.add('hidden');
+    $('btn-pause').classList.add('hidden');
     $('start').classList.remove('hidden');
     syncSeg();
   });
@@ -468,6 +556,35 @@
     hud(); draw();
   }
 
+  /* fullscreen: red button inside the game, menu included.
+     iPhone Safari has no element fullscreen: the button stays hidden.
+     If the request is refused (iframe without allowfullscreen) it hides. */
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', function () { syncFs(); resize(); });
+  document.addEventListener('webkitfullscreenchange', function () { syncFs(); resize(); });
+  btnFs.addEventListener('click', function () {
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+      btnFs.blur();
+    } catch (err) { btnFs.classList.add('hidden'); }
+  });
+  window.addEventListener('resize', resize);
+
+  resize();
   syncSeg(); setSound();
   requestAnimationFrame(frame);
 
