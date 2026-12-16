@@ -1,1 +1,82 @@
-{"$schema":"https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json","about":"Tower Blocks is a one-button stacking game. A colorful block slides back and forth above your tower — one tap drops it. Whatever hangs over the edge is cut off and tumbles away, so the next block is only as wide as the part you landed.\n\nBlocks alternate between sliding left-right and front-back, and each one moves a little faster than the last. Land a block almost exactly on top of the previous one and it counts as a Perfect: the block keeps its size, grows back a little, and Perfect streaks pay growing bonus points. Every ten floors is a golden milestone. Miss the tower completely and the run ends, with your height and score saved in the browser.\n\nGentle mode slows the blocks, widens the Perfect window and gives you one safety net; Classic is the pure tower; Turbo makes everything faster for one and a half times the score.","author":"PewPlay","category":"Arcade","controls":[{"action":"Drop the sliding block","input":"Tap / Click / Space"},{"action":"Pause or resume","input":"P / Esc"},{"action":"Sound on or off","input":"M or speaker button"}],"cover":"cover.png","description":"Drop sliding blocks dead on top of your tower and watch every overhang get sliced off. How high can you stack? Free in your browser.","faq":[{"answer":"Yes. Tower Blocks is completely free and runs in your browser, with no download or sign-up.","question":"Is Tower Blocks free to play?"},{"answer":"Yes. A single tap anywhere on the tower drops each block, and the game adapts to portrait and landscape screens.","question":"Can I play Tower Blocks on a phone or tablet?"},{"answer":"A drop that lands almost exactly aligned with the block below. The block keeps its full size, grows back a little, and chained Perfects pay bigger and bigger bonuses.","question":"What is a Perfect drop?"},{"answer":"Gentle slows the blocks, widens the Perfect window and forgives one complete miss. Classic is the standard tower. Turbo makes blocks slide faster while multiplying your score by 1.5.","question":"What is the difference between the modes?"},{"answer":"Yes. Your best height and score for each mode are saved in this browser and shown on the start screen.","question":"Is my best score saved?"}],"howToPlay":"Press Start stacking, then tap, click or press Space to drop the sliding block onto the tower. Blocks alternate sliding left-right and front-back — follow the arrow, and use the dashed outline that marks the top of the tower. Any part that overhangs is cut off, so the tower gets narrower; a drop that lines up almost perfectly is a Perfect and the block grows back a little. Each block scores points, Perfect streaks and every tenth floor pay bonuses, and the game ends when a block misses the tower completely.","orientation":"any","playMode":"SinglePlayer","screenshots":["screenshots/1.png","screenshots/2.png","screenshots/3.png"],"tags":["stacking","tower","timing","one button","blocks"],"tips":["Watch the dashed outline of the tower top and drop as the block crosses it, not when it looks centered.","Perfect drops make the block grow back, so precision early on pays off much later.","The arrow above the block shows which way it is sliding — blocks alternate left-right and front-back.","When the tower gets thin, line up one edge of the block with the same edge below.","In Gentle mode you get one safety net: a complete miss does not end the run the first time."],"title":"Tower Blocks"}
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Tower Blocks",
+  "description": "Drop painted wooden blocks dead on top of your tower at dawn and watch every overhang get sliced off. How high can you stack? Free in your browser.",
+  "about": "Tower Blocks is a one-button stacking game with painted wooden toy blocks on a wooden table at dawn. A colourful block slides back and forth above your tower — one tap anywhere drops it. Whatever hangs over the edge is cut off and tumbles away, so the next block is only as wide as the part you landed. The mode sits at the top left and your score sits big at the top centre, with height, Perfect streak and best underneath.\n\nBlocks alternate between sliding left-right and front-back, and each one moves a little faster than the last. Land a block almost exactly on top of the previous one and it counts as a Perfect: the block keeps its size, grows back a little, and Perfect streaks pay growing bonus points. Every ten floors is a golden milestone. Miss the tower completely and the run ends, with your height and score saved in the browser.\n\nGentle mode slows the blocks, widens the Perfect window and gives you one safety net; Classic is the pure tower; Turbo makes everything faster for one and a half times the score. On a touch screen a faint round DROP button sits at the bottom right if you prefer it, but tapping anywhere works just as well. The red button at the top right switches fullscreen on and off from inside the game, in the menu too.",
+  "howToPlay": "Press Start stacking, then tap anywhere, click or press Space to drop the sliding block onto the tower. Blocks alternate sliding left-right and front-back — follow the arrow, and use the dashed outline that marks the top of the tower. Any part that overhangs is cut off, so the tower gets narrower; a drop that lines up almost perfectly is a Perfect and the block grows back a little. Each block scores points, Perfect streaks and every tenth floor pay bonuses, and the game ends when a block misses the tower completely.",
+  "controls": [
+    {
+      "input": "Tap anywhere / Click / Space",
+      "action": "Drop the sliding block"
+    },
+    {
+      "input": "DROP button (touch only)",
+      "action": "Drop the sliding block"
+    },
+    {
+      "input": "Red button, top right",
+      "action": "Fullscreen on/off, also from the menu"
+    },
+    {
+      "input": "P / Esc",
+      "action": "Pause or resume (in fullscreen, Esc leaves fullscreen)"
+    },
+    {
+      "input": "M or speaker button",
+      "action": "Sound on or off"
+    }
+  ],
+  "tips": [
+    "Watch the dashed outline of the tower top and drop as the block crosses it, not when it looks centered.",
+    "Perfect drops make the block grow back, so precision early on pays off much later.",
+    "The arrow above the block shows which way it is sliding — blocks alternate left-right and front-back.",
+    "When the tower gets thin, line up one edge of the block with the same edge below.",
+    "In Gentle mode you get one safety net: a complete miss does not end the run the first time.",
+    "On a phone, tap the red button top right for fullscreen; tap it again to come back out."
+  ],
+  "faq": [
+    {
+      "question": "Is Tower Blocks free to play?",
+      "answer": "Yes. Tower Blocks is completely free and runs in your browser, with no download or sign-up."
+    },
+    {
+      "question": "Can I play Tower Blocks on a phone or tablet?",
+      "answer": "Yes. A single tap anywhere drops each block (there is also a faint DROP button on touch screens), and the game adapts to portrait and landscape screens."
+    },
+    {
+      "question": "What is a Perfect drop?",
+      "answer": "A drop that lands almost exactly aligned with the block below. The block keeps its full size, grows back a little, and chained Perfects pay bigger and bigger bonuses."
+    },
+    {
+      "question": "What is the difference between the modes?",
+      "answer": "Gentle slows the blocks, widens the Perfect window and forgives one complete miss. Classic is the standard tower. Turbo makes blocks slide faster while multiplying your score by 1.5."
+    },
+    {
+      "question": "Is my best score saved?",
+      "answer": "Yes. Your best height and score for each mode are saved in this browser and shown on the start screen."
+    },
+    {
+      "question": "How do I use fullscreen?",
+      "answer": "Tap the red button at the top right: it works in the menu and during the game, and tapping it again (or pressing Esc) leaves fullscreen. On iPhone, where Safari does not offer element fullscreen, the button is hidden."
+    }
+  ],
+  "category": "Arcade",
+  "tags": [
+    "stacking",
+    "tower",
+    "timing",
+    "one button",
+    "blocks"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.png",
+  "screenshots": [
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
+  ],
+  "added": "2026-12-01",
+  "draft": false
+}
