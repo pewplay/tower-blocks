@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Tower Blocks",
-  "description": "Drop painted wooden blocks dead on top of your tower at dawn and watch every overhang get sliced off. How high can you stack? Free in your browser.",
-  "about": "Tower Blocks is a one-button stacking game with painted wooden toy blocks on a wooden table at dawn. A colourful block slides back and forth above your tower — one tap anywhere drops it. Whatever hangs over the edge is cut off and tumbles away, so the next block is only as wide as the part you landed. The mode sits at the top left and your score sits big at the top centre, with height, Perfect streak and best underneath.\n\nBlocks alternate between sliding left-right and front-back, and each one moves a little faster than the last. Land a block almost exactly on top of the previous one and it counts as a Perfect: the block keeps its size, grows back a little, and Perfect streaks pay growing bonus points. Every ten floors is a golden milestone. Miss the tower completely and the run ends, with your height and score saved in the browser.\n\nGentle mode slows the blocks, widens the Perfect window and gives you one safety net; Classic is the pure tower; Turbo makes everything faster for one and a half times the score. On a touch screen a faint round DROP button sits at the bottom right if you prefer it, but tapping anywhere works just as well. The red button at the top right switches fullscreen on and off from inside the game, in the menu too.",
-  "howToPlay": "Press Start stacking, then tap anywhere, click or press Space to drop the sliding block onto the tower. Blocks alternate sliding left-right and front-back — follow the arrow, and use the dashed outline that marks the top of the tower. Any part that overhangs is cut off, so the tower gets narrower; a drop that lines up almost perfectly is a Perfect and the block grows back a little. Each block scores points, Perfect streaks and every tenth floor pay bonuses, and the game ends when a block misses the tower completely.",
+  "seoTitle": "Tower Blocks: Free Block Stacking Game Online",
+  "description": "Tower Blocks is a free online stacking game: drop wooden blocks squarely on your tower, slice off overhangs and build it high.",
+  "about": "Tower Blocks is a one-button stacking game with painted wooden toy blocks on a wooden table at dawn. A colourful block slides back and forth above your tower — one tap anywhere drops it. Whatever hangs over the edge is cut off and tumbles away, so the next block is only as wide as the part you landed. The mode sits at the top left and your score sits big at the top centre, with height, Perfect streak and best underneath.\n\nBlocks alternate between sliding left-right and front-back, and each one moves a little faster than the last. Land a block almost exactly on top of the previous one and it counts as a Perfect: the block keeps its size, grows back a little, and Perfect streaks pay growing bonus points. Every ten floors is a golden milestone. Miss the tower completely and the run ends, with your height and score saved in the browser.\n\nGentle mode slows the blocks, widens the Perfect window and gives you one safety net; Classic is the pure tower; Turbo makes everything faster for one and a half times the score. On a touch screen a faint round DROP button sits at the bottom right if you prefer it, but tapping anywhere works just as well.",
+  "howToPlay": "In Tower Blocks your goal is to stack sliding blocks into the tallest tower you can. Press Start stacking, then tap, click or press Space to drop each block. Blocks alternate between sliding left-right and front-back and get a little faster. Follow the arrow and the dashed outline of the tower top. Any overhanging part is cut off, leaving a narrower block.\n\nA nearly exact drop is a Perfect: the block keeps its size and grows back a little. Each block scores points, while Perfect streaks and every tenth floor pay bonuses. The run ends when a block misses completely. Gentle is slower, has a wider Perfect window and forgives one miss. Classic is the standard tower. Turbo is faster and scores 1.5x.",
   "controls": [
     {
       "input": "Tap anywhere / Click / Space",
@@ -31,10 +32,13 @@
     "Perfect drops make the block grow back, so precision early on pays off much later.",
     "The arrow above the block shows which way it is sliding — blocks alternate left-right and front-back.",
     "When the tower gets thin, line up one edge of the block with the same edge below.",
-    "In Gentle mode you get one safety net: a complete miss does not end the run the first time.",
-    "On a phone, tap the red button top right for fullscreen; tap it again to come back out."
+    "In Gentle mode you get one safety net: a complete miss does not end the run the first time."
   ],
   "faq": [
+    {
+      "question": "How do you play Tower Blocks?",
+      "answer": "Time one tap so each moving block lands on the one below. Line it up closely to keep it wide, chain Perfect drops for bonuses and avoid missing the tower."
+    },
     {
       "question": "Is Tower Blocks free to play?",
       "answer": "Yes. Tower Blocks is completely free and runs in your browser, with no download or sign-up."
